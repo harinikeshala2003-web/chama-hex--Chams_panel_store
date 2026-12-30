@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>ChaMa HeX | Premium Gaming Store</title>
+<style>
+:root{--bg:#09090d;--panel:#14141d;--panel2:#1b1b27;--red:#ff304f;--pink:#ff5470;--text:#f7f7fb;--muted:#aaaabb;--line:#2b2b39}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#36101b 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#09090deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-weight:900;font-size:1.25rem;letter-spacing:1px}.logo span{color:var(--red)}
+.links{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:.92rem}.links a:hover{color:white}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--red),#c41436);padding:11px 18px;border-radius:10px;font-weight:800;color:white;border:0;cursor:pointer;box-shadow:0 8px 25px #ff304f30}
+.hero{padding:78px 0 62px;text-align:center}.badge{display:inline-block;padding:6px 12px;border:1px solid #793044;border-radius:30px;color:#ff9aaa;background:#ff304f12;font-size:.8rem;font-weight:bold}
+h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.05;margin:20px 0 12px;letter-spacing:1px}h1 span{color:var(--red);text-shadow:0 0 30px #ff304f55}
+.hero p{max-width:650px;margin:0 auto 24px;color:var(--muted);font-size:1.05rem}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.stat{background:#17131a;border:1px solid var(--line);padding:9px 14px;border-radius:9px;color:#ddd;font-size:.9rem}
+section{padding:48px 0}.heading{text-align:center;margin-bottom:28px}.heading h2{font-size:2rem;margin:0 0 5px}.heading p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:22px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--red),transparent)}
+.tag{font-size:.75rem;color:#ff9aaa;background:#ff304f16;padding:5px 9px;border-radius:20px}.card h3{font-size:1.35rem;margin:15px 0 3px}.price{font-size:1.8rem;font-weight:900;color:white;margin:10px 0}.price small{font-size:.8rem;color:var(--muted);font-weight:normal}
+ul{padding-left:20px;color:#d1d1dc;margin:12px 0 20px}li{margin:5px 0}.card .btn{width:100%;text-align:center}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.info b{display:block;margin-bottom:6px}.info p{margin:0;color:var(--muted);font-size:.92rem}
+.paybox{max-width:760px;margin:auto;background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:16px}.paymethods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.paymethod{padding:16px;border:1px solid var(--line);background:#101018;border-radius:12px}.paymethod strong{display:block;color:#ff9aaa}.notice{font-size:.9rem;color:var(--muted);background:#ff304f0c;border-left:3px solid var(--red);padding:12px 14px;border-radius:7px}
+.faq{max-width:800px;margin:auto}.faq details{background:var(--panel);border:1px solid var(--line);padding:15px 18px;border-radius:11px;margin:10px 0}.faq summary{font-weight:bold;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}.wa-float{position:fixed;right:18px;bottom:18px;z-index:8;border-radius:50px;background:#20b96b;padding:13px 18px;font-weight:bold;box-shadow:0 8px 30px #0008}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.links{gap:10px;font-size:.8rem}.links a:not(.btn){display:none}.hero{padding:58px 0 40px}.paymethods{grid-template-columns:1fr}}
+
+/* Two-column product layout inspired by the supplied reference */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#more-products .card{display:flex;flex-direction:column;min-width:0;padding:16px}
+#more-products .panel-logo{height:150px;width:100%;display:flex;align-items:center;justify-content:center;
+  border-radius:12px;margin:0 0 14px;background:
+  radial-gradient(circle at 50% 45%,var(--glow,#7d2cff) 0,transparent 48%),
+  linear-gradient(145deg,#080812,#171326 60%,#080812);
+  border:1px solid #343047;overflow:hidden;position:relative}
+#more-products .panel-logo:before{content:"";position:absolute;width:112px;height:112px;border:2px solid var(--glow,#7d2cff);
+  border-radius:28px;transform:rotate(45deg);opacity:.55;box-shadow:0 0 22px var(--glow,#7d2cff),inset 0 0 18px var(--glow,#7d2cff)}
+#more-products .panel-logo:after{content:"";position:absolute;width:78px;height:78px;border:1px dashed #fff8;border-radius:50%}
+#more-products .panel-logo span{position:relative;z-index:1;font-size:2.2rem;font-weight:1000;letter-spacing:1px;
+  color:#fff;text-shadow:0 0 10px var(--glow,#7d2cff),0 2px 4px #000}
+#more-products .card:nth-child(3n+2) .panel-logo{--glow:#ff315d}
+#more-products .card:nth-child(3n) .panel-logo{--glow:#00c8ff}
+#more-products .card h3{font-size:1.12rem;min-height:2.6em}
+#more-products .price{font-size:1.08rem;margin:5px 0;font-weight:800}
+#more-products .price small{font-size:.98rem;color:#ff9aaa;font-weight:800;margin-left:6px}
+#more-products .card .btn{margin-top:auto}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#more-products .card{padding:11px}#more-products .panel-logo{height:115px}#more-products .panel-logo span{font-size:1.8rem}#more-products .card h3{font-size:.98rem}}
+@media(max-width:370px){.grid{gap:8px}#more-products .card{padding:8px}#more-products .panel-logo{height:95px}#more-products .price{font-size:.94rem}#more-products .price small{font-size:.88rem}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">⚡ ChaMa <span>HeX</span></a>
+<div class="links"><a href="#products">Products</a><a href="#more-products">More Packages</a><a href="#payment">Payment</a><a href="#faq">FAQ</a><a class="btn" href="https://wa.me/94786605982" target="_blank" rel="noopener">WhatsApp</a></div>
+</nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="badge">⚡ PREMIUM GAMING DIGITAL STORE</span>
+<h1>ChaMa <span>HeX</span></h1>
+<p>ඔබට අවශ්‍ය gaming packages පහසුවෙන් බලන්න. Package විස්තර සහ ඇණවුම් සඳහා WhatsApp හරහා සම්බන්ධ වන්න.</p>
+<a class="btn" href="#products">VIEW PRODUCTS →</a>
+<div class="stats"><span class="stat">🎮 Gaming Packages</span><span class="stat">📲 WhatsApp Support</span><span class="stat">💳 Payment Options</span></div>
+</div></section>
+
+<section id="products"><div class="wrap">
+<div class="heading"><h2>🎮 OUR PRODUCTS</h2><p>ඔබට අවශ්‍ය package එක තෝරන්න</p></div>
+<div class="grid">
+<article class="card"><span class="tag">POPULAR PACKAGE</span><h3>DRIP CLEAN</h3><div class="price">LKR 2,000</div>
+<ul><li>Aimbot</li><li>ESP Box</li><li>ESP Line</li><li>ESP Name</li><li>Teleport</li><li>Freeze Enemy</li></ul>
+<a class="btn" href="https://wa.me/94786605982?text=Hello%20ChaMa%20HeX%2C%20I%20want%20to%20know%20about%20DRIP%20CLEAN." target="_blank" rel="noopener">ASK ABOUT THIS</a></article>
+<article class="card"><span class="tag">GAMING PACKAGE</span><h3>REZZX MODZ</h3><div class="price">LKR 2,500</div>
+<ul><li>Aimbot</li><li>ESP Box</li><li>Freeze Enemy</li></ul>
+<a class="btn" href="https://wa.me/94786605982?text=Hello%20ChaMa%20HeX%2C%20I%20want%20to%20know%20about%20REZZX%20MODZ." target="_blank" rel="noopener">ASK ABOUT THIS</a></article>
+<article class="card"><span class="tag">MULTI-DEVICE PACKAGE</span><h3>XITERZ! HEXZ!</h3><div class="price">LKR 4,500</div>
+<ul><li>Non-root panel (as advertised)</li><li>Android support</li><li>iPhone support</li><li>Emulator support</li></ul>
+<p class="notice">Device compatibility and service conditions should be confirmed before ordering. No guarantee of account safety or uninterrupted availability is made.</p>
+<a class="btn" href="https://wa.me/94786605982?text=Hello%20ChaMa%20HeX%2C%20I%20want%20to%20know%20about%20XITERZ%20HEXZ." target="_blank" rel="noopener">ASK ABOUT THIS</a></article>
+</div></div></section>
+
+<section id="more-products"><div class="wrap"><div class="heading"><h2>📱 MORE PANELS &amp; PACKAGES</h2><p>ඔබට අවශ්‍ය Package එක තෝරන්න</p></div><div class="grid"><article class="card"><span class="tag">iOS</span><div class="panel-logo" aria-label="FLASH CHEAT iOS logo"><span>FC</span></div><h3>FLASH CHEAT iOS</h3><div class="price">1 DAY <small>Rs. 900</small></div><div class="price">7 DAYS <small>Rs. 1,800</small></div><div class="price">30 DAYS <small>Rs. 2,900</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20FLASH%20CHEAT%20iOS." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">iOS</span><div class="panel-logo" aria-label="Fluorite License iOS logo"><span>FL</span></div><h3>Fluorite License iOS</h3><div class="price">1 DAY <small>Rs. 1,400</small></div><div class="price">7 DAYS <small>Rs. 2,600</small></div><div class="price">30 DAYS <small>Rs. 5,800</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20Fluorite%20License%20iOS." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">iOS</span><div class="panel-logo" aria-label="On Fire External iOS logo"><span>OF</span></div><h3>On Fire External iOS</h3><div class="price">1 HOUR <small>Rs. 150</small></div><div class="price">1 DAY <small>Rs. 450</small></div><div class="price">7 DAYS <small>Rs. 950</small></div><div class="price">15 DAYS <small>Rs. 1,350</small></div><div class="price">30 DAYS <small>Rs. 1,750</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20On%20Fire%20External%20iOS." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">iOS</span><div class="panel-logo" aria-label="Fluorite One iOS logo"><span>F1</span></div><h3>Fluorite One iOS</h3><div class="price">1 DAY <small>Rs. 550</small></div><div class="price">7 DAYS <small>Rs. 1,100</small></div><div class="price">31 DAYS <small>Rs. 2,000</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20Fluorite%20One%20iOS." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">iOS</span><div class="panel-logo" aria-label="Royal X Arena iOS logo"><span>RX</span></div><h3>Royal X Arena iOS</h3><div class="price">1 DAY <small>Rs. 850</small></div><div class="price">7 DAYS <small>Rs. 1,800</small></div><div class="price">30 DAYS <small>Rs. 3,200</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20Royal%20X%20Arena%20iOS." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">iOS</span><div class="panel-logo" aria-label="Alpha Regedit iOS logo"><span>AR</span></div><h3>Alpha Regedit iOS</h3><div class="price">1 DAY <small>Rs. 250</small></div><div class="price">3 DAYS <small>Rs. 450</small></div><div class="price">7 DAYS <small>Rs. 750</small></div><div class="price">30 DAYS <small>Rs. 1,050</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20Alpha%20Regedit%20iOS." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">PACKAGE</span><div class="panel-logo" aria-label="XII Team los logo"><span>XII</span></div><h3>XII Team los</h3><div class="price">1 DAY <small>Rs. 850</small></div><div class="price">7 DAYS <small>Rs. 1,600</small></div><div class="price">30 DAYS <small>Rs. 3,200</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20XII%20Team%20los." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">PACKAGE</span><div class="panel-logo" aria-label="MIGUL - MONITE PRO logo"><span>MP</span></div><h3>MIGUL - MONITE PRO</h3><div class="price">1 DAY <small>Rs. 850</small></div><div class="price">7 DAYS <small>Rs. 1,400</small></div><div class="price">30 DAYS <small>Rs. 2,400</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20MIGUL%20-%20MONITE%20PRO." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">PC</span><div class="panel-logo" aria-label="BR MOD PC SILENT AIM logo"><span>BR</span></div><h3>BR MOD PC SILENT AIM</h3><div class="price">1 DAY <small>Rs. 450</small></div><div class="price">10 DAYS <small>Rs. 1,000</small></div><div class="price">30 DAYS <small>Rs. 1,200</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20BR%20MOD%20PC%20SILENT%20AIM." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article>
+<article class="card"><span class="tag">PANEL</span><div class="panel-logo" aria-label="PHANTOM PANEL logo"><span>PH</span></div><h3>PHANTOM PANEL</h3><div class="price">1 DAY <small>Rs. 450</small></div><div class="price">7 DAYS <small>Rs. 1,600</small></div><div class="price">30 DAYS <small>Rs. 3,200</small></div><a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20I%20want%20to%20know%20about%20PHANTOM%20PANEL." target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></article></div></div></section><section><div class="wrap"><div class="heading"><h2>✨ OUR SERVICE</h2><p>Simple information and direct support</p></div>
+<div class="info-grid"><div class="info"><b>⚡ Easy Enquiry</b><p>Package එක ගැන විස්තර WhatsApp හරහා විමසන්න.</p></div><div class="info"><b>💬 Direct Support</b><p>ඇණවුමට පෙර මිල සහ compatibility තහවුරු කරගන්න.</p></div><div class="info"><b>🔐 Safer Payments</b><p>ගෙවීම් විස්තර පුද්ගලිකව තහවුරු කරගෙන පමණක් ගෙවන්න.</p></div></div>
+</div></section>
+
+<section id="payment"><div class="wrap"><div class="heading"><h2>🏦 PAYMENT METHODS</h2><p>Available payment options</p></div>
+<div class="paybox"><div class="paymethods">
+<div class="paymethod">💸 <strong>EZ Cash</strong><span>Payment details ලබාගැනීමට WhatsApp කරන්න.</span></div>
+<div class="paymethod">🏦 <strong>People's Bank</strong><span>Bank transfer details ලබාගැනීමට WhatsApp කරන්න.</span></div>
+</div><p class="notice">ඔබගේ ආරක්ෂාව සඳහා සම්පූර්ණ ගිණුම් / මුදල් අංක වෙබ් අඩවියේ ප්‍රසිද්ධ කර නැත. මුදල් යැවීමට පෙර ගිණුම් හිමියාගේ නම සහ විස්තර විශ්වාසවන්ත වැඩිහිටියෙකු සමඟ තහවුරු කරන්න. කිසිවිටෙක OTP, PIN හෝ password ලබා නොදෙන්න.</p>
+<a class="btn" href="https://wa.me/94786605982?text=Hello%2C%20please%20send%20the%20available%20payment%20instructions." target="_blank" rel="noopener">REQUEST PAYMENT INFO</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap"><div class="heading"><h2>❓ HELP CENTER</h2><p>Frequently asked questions</p></div>
+<div class="faq">
+<details><summary>Package එකක් ගැන විස්තර දැනගන්නේ කොහොමද?</summary><p>Products කොටසෙන් package එක තෝරා WhatsApp enquiry button එක ඔබන්න.</p></details>
+<details><summary>Payment කරන්නේ කොහොමද?</summary><p>ගෙවීමට පෙර WhatsApp හරහා නිල payment instructions ලබාගෙන, විස්තර හොඳින් තහවුරු කරන්න.</p></details>
+<details><summary>මගේ device එකට support ද?</summary><p>ඔබගේ device model සහ OS version එක සඳහන් කර WhatsApp හරහා compatibility තහවුරු කරගන්න.</p></details>
+<details><summary>Android, iOS සහ PC වල Account එක 100% safe ද?</summary>
+<p>📱 Android &nbsp; | &nbsp; 🍎 iOS &nbsp; | &nbsp; 💻 PC</p>
+<p>අපි account එකට කිසිදු හානියක් නොවන බව හෝ account ban නොවන බව 100% සහතික කළ නොහැක. Third-party tools භාවිතය game එකේ නීතිවලට පටහැනි විය හැකි අතර account restrictions ඇතිවීමේ අවදානමක් තිබිය හැක. භාවිතයට පෙර අදාළ game rules සහ package compatibility පරීක්ෂා කරන්න.</p>
+</details>
+</div></div></section>
+</main>
+<footer><div class="wrap"><strong>⚡ ChaMa HeX</strong><br>Premium Gaming Digital Store<br>WhatsApp: 078 660 5982<br><br>© 2026 ChaMa HeX. All rights reserved.</div></footer>
+<a class="wa-float" href="https://wa.me/94786605982" target="_blank" rel="noopener">WhatsApp ↗</a>
+</body></html>
